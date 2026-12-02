@@ -18,7 +18,8 @@
     "notes": "目标是读懂普通话 IPA 表格中的符号、音值和例词。",
     "tags": [
       "concept"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "斜线 / / 的读法",
@@ -39,7 +40,8 @@
     "tags": [
       "concept",
       "transcription"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "拼音不是 IPA",
@@ -61,7 +63,8 @@
     "tags": [
       "concept",
       "pinyin"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "注音不是 IPA",
@@ -81,7 +84,8 @@
     "tags": [
       "concept",
       "bopomofo"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "范例音节怎么读",
@@ -102,7 +106,8 @@
     "tags": [
       "concept",
       "examples"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "送气",
@@ -126,7 +131,8 @@
     "tags": [
       "concept",
       "aspiration"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "不送气",
@@ -150,7 +156,8 @@
     "tags": [
       "concept",
       "unaspirated"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "塞音",
@@ -175,7 +182,8 @@
     "tags": [
       "concept",
       "stop"
-    ]
+    ],
+    "level": 1
   },
   {
     "concept": "塞擦音",
@@ -199,7 +207,8 @@
     "tags": [
       "concept",
       "affricate"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "擦音",
@@ -223,7 +232,8 @@
     "tags": [
       "concept",
       "fricative"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "鼻音",
@@ -247,7 +257,8 @@
     "tags": [
       "concept",
       "nasal"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "半元音",
@@ -269,7 +280,8 @@
     "tags": [
       "concept",
       "semivowel"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "音节辅音",
@@ -294,7 +306,8 @@
       "concept",
       "syllabic_consonant",
       "apical"
-    ]
+    ],
+    "level": 3
   },
   {
     "concept": "卷舌音",
@@ -317,7 +330,8 @@
     "tags": [
       "concept",
       "retroflex"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "龈腭音",
@@ -338,7 +352,8 @@
     "tags": [
       "concept",
       "alveolo-palatal"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "元音环境变体",
@@ -363,7 +378,8 @@
       "concept",
       "vowel",
       "allophone"
-    ]
+    ],
+    "level": 3
   },
   {
     "concept": "拼音省写",
@@ -384,7 +400,8 @@
     "tags": [
       "concept",
       "spelling_abbreviation"
-    ]
+    ],
+    "level": 2
   },
   {
     "concept": "轻声",
@@ -407,7 +424,8 @@
     "tags": [
       "concept",
       "neutral_tone"
-    ]
+    ],
+    "level": 3
   },
   {
     "concept": "第三声变调",
@@ -427,7 +445,8 @@
     "tags": [
       "concept",
       "tone_sandhi"
-    ]
+    ],
+    "level": 3
   },
   {
     "concept": "儿化",
@@ -451,6 +470,7 @@
       "concept",
       "erhua",
       "rhotic"
-    ]
+    ],
+    "level": 3
   }
 ]

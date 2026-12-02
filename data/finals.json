@@ -11,7 +11,8 @@
     "tags": [
       "vowel",
       "open"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "a",
@@ -25,7 +26,8 @@
     "tags": [
       "vowel",
       "open"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "ang / ao 环境",
@@ -40,7 +42,8 @@
       "vowel",
       "open",
       "back"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "ê / ye / ie",
@@ -55,7 +58,8 @@
       "vowel",
       "front",
       "lowered"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "en / un",
@@ -69,7 +73,8 @@
     "tags": [
       "vowel",
       "central"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "-r / 儿化",
@@ -84,7 +89,8 @@
       "vowel",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "a/e/ingr 儿化",
@@ -100,7 +106,8 @@
       "rhotic",
       "nasalized",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "yan / -i",
@@ -114,7 +121,8 @@
     "tags": [
       "vowel",
       "front"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "i / yi / -in / -ing",
@@ -129,7 +137,8 @@
       "vowel",
       "front",
       "high"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "o",
@@ -145,7 +154,8 @@
       "rounded",
       "back",
       "lowered"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "or 儿化",
@@ -160,7 +170,8 @@
       "vowel",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "ue(n) / üe(n)",
@@ -174,7 +185,8 @@
     "tags": [
       "vowel",
       "front_rounded"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "u",
@@ -190,7 +202,8 @@
       "back",
       "rounded",
       "high"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "ur 儿化",
@@ -205,7 +218,8 @@
       "vowel",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "ong",
@@ -220,7 +234,8 @@
       "vowel",
       "rounded",
       "back"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "ongr 儿化",
@@ -236,7 +251,8 @@
       "rhotic",
       "nasalized",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "e",
@@ -251,7 +267,8 @@
       "vowel",
       "back",
       "unrounded"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "eng",
@@ -266,7 +283,8 @@
       "vowel",
       "back",
       "lowered"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "er 儿化",
@@ -281,7 +299,8 @@
       "vowel",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "ü / yu(n)",
@@ -296,7 +315,8 @@
       "vowel",
       "front_rounded",
       "high"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "ai",
@@ -309,7 +329,8 @@
     "notes": "下方短弧 ̯ 表示非音节性成分。",
     "tags": [
       "diphthong"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "-r",
@@ -324,7 +345,8 @@
       "diphthong",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "angr 儿化",
@@ -340,7 +362,8 @@
       "rhotic",
       "nasalized",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "yanr / -i/-u/-ü 儿化",
@@ -355,7 +378,8 @@
       "diphthong",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "ao",
@@ -368,7 +392,8 @@
     "notes": "这里采用这组写法。",
     "tags": [
       "diphthong"
-    ]
+    ],
+    "level": 1
   },
   {
     "final": "aor 儿化",
@@ -383,7 +408,8 @@
       "diphthong",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "final": "ei / ui",
@@ -397,7 +423,8 @@
     "tags": [
       "diphthong",
       "spelling_abbreviation"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "ou / iu",
@@ -411,7 +438,8 @@
     "tags": [
       "diphthong",
       "spelling_abbreviation"
-    ]
+    ],
+    "level": 2
   },
   {
     "final": "our 儿化",
@@ -426,6 +454,7 @@
       "diphthong",
       "rhotic",
       "erhua"
-    ]
+    ],
+    "level": 3
   }
 ]

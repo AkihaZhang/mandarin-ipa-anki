@@ -10,13 +10,16 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import csv
+import subprocess
+import time
+import zipfile
 from pathlib import Path
 from typing import Any, Iterable
 
 import genanki
-from genanki.note import _fix_deprecated_builtin_models_and_warn
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -275,6 +278,7 @@ REQUIRED_FIELDS = {
         "common_misconception",
         "notes",
         "tags",
+        "level",
     ],
     "finals.json": [
         "final",
@@ -285,6 +289,7 @@ REQUIRED_FIELDS = {
         "common_misconception",
         "notes",
         "tags",
+        "level",
     ],
     "tones.json": [
         "tone_number",
@@ -297,6 +302,7 @@ REQUIRED_FIELDS = {
         "explanation_for_native_chinese",
         "common_misconception",
         "notes",
+        "level",
     ],
     "contrasts.json": [
         "ipa_a",
@@ -318,8 +324,11 @@ REQUIRED_FIELDS = {
         "why_it_matters_for_native_chinese",
         "common_misconception",
         "tags",
+        "level",
     ],
 }
+LEVELED_FILES = {"initials.json", "finals.json", "tones.json", "concepts.json"}
+VALID_LEVELS = {1, 2, 3}
 
 AUDIO_EXTENSIONS = {".mp3"}
 MEDIA_MANIFEST_FIELDS = [
@@ -470,110 +479,9 @@ def stable_audio_stem(prefix: str, display: Any) -> str:
     return f"{prefix}_{digest}"
 
 
-INITIAL_LEVELS = {
-    "b": 1,
-    "p": 1,
-    "m": 1,
-    "f": 1,
-    "d": 1,
-    "t": 1,
-    "n": 1,
-    "l": 1,
-    "g": 1,
-    "k": 1,
-    "h": 1,
-    "零声母": 1,
-    "z": 2,
-    "c": 2,
-    "s": 2,
-    "zh": 2,
-    "ch": 2,
-    "sh": 2,
-    "r": 2,
-    "j": 2,
-    "q": 2,
-    "x": 2,
-}
-
-FINAL_LEVELS = {
-    "a": 1,
-    "i": 1,
-    "u": 1,
-    "ai": 1,
-    "ei": 1,
-    "ao": 1,
-    "ou": 1,
-    "an": 1,
-    "en": 1,
-    "ang": 1,
-    "eng": 1,
-    "o": 2,
-    "e": 2,
-    "ü": 2,
-    "ong": 2,
-    "ia": 2,
-    "ie": 2,
-    "iao": 2,
-    "ian": 2,
-    "in": 2,
-    "iang": 2,
-    "ing": 2,
-    "ua": 2,
-    "uo": 2,
-    "uai": 2,
-    "uan": 2,
-    "uang": 2,
-    "iu": 3,
-    "ui": 3,
-    "un": 3,
-    "ueng": 3,
-    "iong": 3,
-    "üe": 3,
-    "üan": 3,
-    "ün": 3,
-    "er": 3,
-    "i (zi/ci/si)": 3,
-    "i (zhi/chi/shi/ri)": 3,
-}
-
-CONCEPT_LEVELS = {
-    "IPA 是什么": 1,
-    "宽式标音": 1,
-    "拼音不是 IPA": 1,
-    "声母": 1,
-    "韵母": 1,
-    "声调": 1,
-    "送气": 1,
-    "不送气": 1,
-    "清音": 1,
-    "浊音": 1,
-    "塞音": 1,
-    "窄式标音": 2,
-    "塞擦音": 2,
-    "擦音": 2,
-    "鼻音": 2,
-    "边音": 2,
-    "卷舌音": 2,
-    "龈腭音": 2,
-    "前鼻音韵尾": 2,
-    "后鼻音韵尾": 2,
-    "舌尖元音": 3,
-    "轻声": 3,
-    "第三声变调": 3,
-    "儿化": 3,
-}
-
-
 def difficulty_tags(category: str, item: dict[str, Any]) -> list[str]:
-    if category == "initial":
-        level = INITIAL_LEVELS.get(str(item["pinyin"]), 2)
-    elif category == "final":
-        level = FINAL_LEVELS.get(str(item["final"]), 2)
-    elif category == "tone":
-        level = 2 if int(item["tone_number"]) in {3, 5} else 1
-    elif category == "concept":
-        level = CONCEPT_LEVELS.get(str(item["concept"]), 2)
-    elif category == "contrast":
+    if category == "contrast":
+        # contrasts.json is reference material only; it has no level field.
         tags = set(item.get("tags", []))
         if tags & {"apical_vowel", "rhotic", "spelling_abbreviation", "tone_sandhi"}:
             level = 3
@@ -582,7 +490,7 @@ def difficulty_tags(category: str, item: dict[str, Any]) -> list[str]:
         else:
             level = 1
     else:
-        level = 2
+        level = int(item["level"])
     return [f"level:{level}"]
 
 
@@ -633,6 +541,12 @@ def validate_items(filename: str, items: list[dict[str, Any]]) -> None:
         tags = item.get("tags")
         if tags is not None and not isinstance(tags, list):
             raise ValueError(f"{filename} 第 {index} 项的 tags 必须是数组。")
+        if filename in LEVELED_FILES:
+            level = item.get("level")
+            if isinstance(level, bool) or level not in VALID_LEVELS:
+                raise ValueError(
+                    f"{filename} 第 {index} 项的 level 必须是 1、2 或 3，当前为 {level!r}。"
+                )
         if filename in {"initials.json", "finals.json", "tones.json"}:
             example_word = str(item.get("example_word", ""))
             outside_ipa = re.sub(r"/[^/]+/", "", example_word)
@@ -927,7 +841,9 @@ class StableNote(genanki.Note):
         self.seen_card_ids = seen_card_ids
 
     def write_to_db(self, cursor, timestamp: float, deck_id, id_gen) -> None:  # type: ignore[no-untyped-def]
-        self.fields = _fix_deprecated_builtin_models_and_warn(self.model, self.fields)
+        # Overrides genanki 0.13's Note.write_to_db to use stable note/card IDs.
+        # It still relies on a few genanki internals (_format_*, _check_*), so
+        # requirements.txt pins genanki to 0.13.x.
         self._check_number_model_fields_matches_num_fields()
         self._check_invalid_html_tags_in_fields()
         cursor.execute(
@@ -1006,6 +922,52 @@ def add_note(
             seen_card_ids=seen_card_ids,
         )
     )
+
+
+BUILD_INPUTS = ["data", "media", "build_deck.py"]
+
+
+def build_timestamp() -> float:
+    """Timestamp written into notes, models and the zip.
+
+    The same inputs give the same .apkg. Anki only updates already-imported
+    notes when the incoming ones are newer, so the timestamp must move forward
+    whenever the content changes:
+    - SOURCE_DATE_EPOCH, if set;
+    - otherwise the last commit time, when the build inputs are committed;
+    - otherwise (uncommitted changes, or no git) the current time.
+    """
+    env = os.environ.get("SOURCE_DATE_EPOCH")
+    if env:
+        return float(env)
+    try:
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", *BUILD_INPUTS],
+            cwd=PROJECT_DIR, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        if not dirty:
+            committed = subprocess.run(
+                ["git", "log", "-1", "--format=%ct"],
+                cwd=PROJECT_DIR, capture_output=True, text=True, check=True,
+            ).stdout.strip()
+            if committed:
+                return float(committed)
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return time.time()
+
+
+def normalize_zip_timestamps(path: Path, timestamp: float) -> None:
+    """Rewrite the .apkg so every entry carries the same fixed date."""
+    date_time = time.gmtime(max(timestamp, 315532800))[:6]  # zip dates start in 1980
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp_path, "w") as dst:
+        for info in src.infolist():
+            entry = zipfile.ZipInfo(info.filename, date_time=date_time)
+            entry.compress_type = info.compress_type
+            entry.external_attr = 0o644 << 16
+            dst.writestr(entry, src.read(info.filename))
+    tmp_path.replace(path)
 
 
 def build_deck() -> tuple[int, int, int]:
@@ -1223,7 +1185,9 @@ def build_deck() -> tuple[int, int, int]:
     write_audio_attribution(audio_manifest_rows)
     package = genanki.Package(list(decks.values()))
     package.media_files = media_files
-    package.write_to_file(OUTPUT_PATH)
+    timestamp = build_timestamp()
+    package.write_to_file(OUTPUT_PATH, timestamp=timestamp)
+    normalize_zip_timestamps(OUTPUT_PATH, timestamp)
 
     return note_count, card_count, len(media_files)
 

@@ -12,7 +12,8 @@
       "tone"
     ],
     "example_hanzi": "妈、天、书",
-    "example_word": "天空 /tʰjɛn˥˥ kʰʊŋ˥˥/、书包 /ʂu˥˥ pɑu̯˥˥/"
+    "example_word": "天空 /tʰjɛn˥˥ kʰʊŋ˥˥/、书包 /ʂu˥˥ pɑu̯˥˥/",
+    "level": 1
   },
   {
     "tone_number": 2,
@@ -27,7 +28,8 @@
       "tone"
     ],
     "example_hanzi": "麻、人、学",
-    "example_word": "人民 /ɻən˧˥ min˧˥/、学习 /ɕɥɛ˧˥ ɕi˧˥/"
+    "example_word": "人民 /ɻən˧˥ min˧˥/、学习 /ɕɥɛ˧˥ ɕi˧˥/",
+    "level": 1
   },
   {
     "tone_number": 3,
@@ -43,7 +45,8 @@
       "tone_sandhi"
     ],
     "example_hanzi": "马、你、好",
-    "example_word": "可爱 /kʰɤ˨˩˦ ʔai̯˥˩/、语文 /y˨˩˦ wən˧˥/"
+    "example_word": "可爱 /kʰɤ˨˩˦ ʔai̯˥˩/、语文 /y˨˩˦ wən˧˥/",
+    "level": 2
   },
   {
     "tone_number": 4,
@@ -58,7 +61,8 @@
       "tone"
     ],
     "example_hanzi": "骂、去、谢",
-    "example_word": "电话 /tjɛn˥˩ xwa˥˩/、世界 /ʂɻ̩˥˩ t͡ɕjɛ˥˩/"
+    "example_word": "电话 /tjɛn˥˩ xwa˥˩/、世界 /ʂɻ̩˥˩ t͡ɕjɛ˥˩/",
+    "level": 1
   },
   {
     "tone_number": 5,
@@ -74,6 +78,7 @@
       "neutral_tone"
     ],
     "example_hanzi": "吗、的、子",
-    "example_word": "好吗 /xɑu̯˨˩˦ ma/"
+    "example_word": "好吗 /xɑu̯˨˩˦ ma/",
+    "level": 2
   }
 ]

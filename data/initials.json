@@ -12,7 +12,8 @@
       "consonant",
       "fricative",
       "alveolo-palatal"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "f",
@@ -27,7 +28,8 @@
       "consonant",
       "fricative",
       "labiodental"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "g",
@@ -43,7 +45,8 @@
       "stop",
       "unaspirated",
       "velar"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "k",
@@ -59,7 +62,8 @@
       "stop",
       "aspirated",
       "velar"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "l",
@@ -74,7 +78,8 @@
       "consonant",
       "lateral",
       "voiced"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "m-",
@@ -89,7 +94,8 @@
       "consonant",
       "nasal",
       "bilabial"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "n- / -n",
@@ -104,7 +110,8 @@
       "consonant",
       "nasal",
       "coda"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "ni/ü(-)",
@@ -119,7 +126,8 @@
       "consonant",
       "nasal",
       "palatalized"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "-ng",
@@ -135,7 +143,8 @@
       "nasal",
       "velar",
       "coda"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "b",
@@ -151,7 +160,8 @@
       "stop",
       "unaspirated",
       "bilabial"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "p",
@@ -167,7 +177,8 @@
       "stop",
       "aspirated",
       "bilabial"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "r-",
@@ -183,7 +194,8 @@
       "retroflex",
       "approximant",
       "fricative"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "s",
@@ -198,7 +210,8 @@
       "consonant",
       "fricative",
       "alveolar"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "sh",
@@ -213,7 +226,8 @@
       "consonant",
       "fricative",
       "retroflex"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "d",
@@ -229,7 +243,8 @@
       "stop",
       "unaspirated",
       "alveolar"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "t",
@@ -245,7 +260,8 @@
       "stop",
       "aspirated",
       "alveolar"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "j",
@@ -261,7 +277,8 @@
       "affricate",
       "unaspirated",
       "alveolo-palatal"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "q",
@@ -277,7 +294,8 @@
       "affricate",
       "aspirated",
       "alveolo-palatal"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "z",
@@ -293,7 +311,8 @@
       "affricate",
       "unaspirated",
       "alveolar"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "c",
@@ -309,7 +328,8 @@
       "affricate",
       "aspirated",
       "alveolar"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "zh",
@@ -325,7 +345,8 @@
       "affricate",
       "retroflex",
       "unaspirated"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "ch",
@@ -341,7 +362,8 @@
       "affricate",
       "retroflex",
       "aspirated"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "h",
@@ -356,7 +378,8 @@
       "consonant",
       "fricative",
       "velar"
-    ]
+    ],
+    "level": 1
   },
   {
     "pinyin": "连读“啊”等环境",
@@ -372,7 +395,8 @@
       "fricative",
       "voiced",
       "sandhi"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "零声母/连读环境",
@@ -387,7 +411,8 @@
       "consonant",
       "glottal_stop",
       "zero_initial"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "-i- / y",
@@ -401,7 +426,8 @@
     "tags": [
       "semivowel",
       "palatal"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "c(h)/s(h)/z(h)ir",
@@ -415,7 +441,8 @@
     "tags": [
       "semivowel",
       "erhua"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "-u- / w",
@@ -429,7 +456,8 @@
     "tags": [
       "semivowel",
       "labiovelar"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "j/q/x/yu-, -ü-",
@@ -443,7 +471,8 @@
     "tags": [
       "semivowel",
       "front_rounded"
-    ]
+    ],
+    "level": 2
   },
   {
     "pinyin": "m",
@@ -457,7 +486,8 @@
     "tags": [
       "syllabic_consonant",
       "nasal"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "hm",
@@ -472,7 +502,8 @@
       "syllabic_consonant",
       "nasal",
       "voiceless"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "n",
@@ -486,7 +517,8 @@
     "tags": [
       "syllabic_consonant",
       "nasal"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "ng",
@@ -501,7 +533,8 @@
       "syllabic_consonant",
       "nasal",
       "velar"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "hng",
@@ -516,7 +549,8 @@
       "syllabic_consonant",
       "nasal",
       "voiceless"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "c/s/zi",
@@ -530,7 +564,8 @@
     "tags": [
       "syllabic_consonant",
       "apical"
-    ]
+    ],
+    "level": 3
   },
   {
     "pinyin": "ch/r/sh/zhi",
@@ -545,6 +580,7 @@
       "syllabic_consonant",
       "apical",
       "retroflex"
-    ]
+    ],
+    "level": 3
   }
 ]

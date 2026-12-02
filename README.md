@@ -136,6 +136,14 @@ python build_deck.py
 
 `build_deck.py` 会检查必需字段、空字段和例词格式。声母、韵母、声调卡的 `example_word` 应写成“词语 /IPA/”，不应写拼音。
 
+除 `contrasts.json` 外，每一项都必须有 `level` 字段（1、2 或 3），构建时生成 `level:1` / `level:2` / `level:3` 标签，可在 Anki 里按难度筛选：
+
+- `1`：基础，与拼音直觉一致的音。
+- `2`：需要注意的音，如送气对立、卷舌/龈腭、舌面元音。
+- `3`：进阶，如儿化、音节辅音、舌尖元音、轻声、变调。
+
+新增条目时直接在 JSON 里写 `level`，不需要改 `build_deck.py`。
+
 批量刷新例词 IPA：
 
 ```bash
@@ -150,6 +158,14 @@ python build_deck.py
 本项目固定配置 Deck ID、Model ID 和 note GUID，并从 GUID 派生稳定 note/card 数字 ID。更新数据后重新构建并导入 Anki 时，已有复习记录会尽量保留。
 
 如果本地已经导入出重复条目，建议先备份 Anki 资料库，再删除旧的 `IPA · 普通话` 卡组和对应 note type 后导入最新版。
+
+构建结果是可复现的：输入相同，生成的 `.apkg` 逐字节相同。写入卡组的时间戳按以下顺序决定：
+
+1. 环境变量 `SOURCE_DATE_EPOCH`；
+2. `data/`、`media/`、`build_deck.py` 都已提交时，用最近一次提交的时间；
+3. 否则（有未提交的改动）用当前时间。
+
+Anki 只在导入的条目比已有条目更新时才覆盖，所以发布前请先提交改动，再重新构建。
 
 ## 音频
 
