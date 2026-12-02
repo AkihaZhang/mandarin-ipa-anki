@@ -167,6 +167,17 @@ python build_deck.py
 
 Anki 只在导入的条目比已有条目更新时才覆盖，所以发布前请先提交改动，再重新构建。
 
+## 发布新版本
+
+推送 `v` 开头的标签后，GitHub Actions 会自动构建卡组，并新建一个 Release，附上 `.apkg` 和 `audio_attribution.csv`（见 `.github/workflows/release.yml`）：
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+平时推送到 `main` 不会触发发布。
+
 ## 音频
 
 当前卡组包含背面音频：

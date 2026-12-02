@@ -1,0 +1,39 @@
+name: Release
+
+# Push a tag like v0.2.0 to build the deck and publish it as a GitHub Release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # build_deck.py reads git history for a reproducible timestamp.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Build deck
+        run: python build_deck.py
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            output/Chinese_IPA_Mandarin.apkg \
+            output/audio_attribution.csv \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
