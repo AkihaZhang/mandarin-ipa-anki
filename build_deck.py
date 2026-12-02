@@ -370,7 +370,6 @@ IPA_AUDIO_STEMS = {
     "[l]": "ipa_l",
     "[f]": "ipa_f",
     "[x]": "ipa_x",
-    "[h]": "ipa_h",
     "[t͡ɕ]": "ipa_t_alveolopalatal_affricate",
     "[t͡ɕʰ]": "ipa_t_alveolopalatal_affricate_aspirated",
     "[ɕ]": "ipa_alveolopalatal_sibilant",
@@ -386,7 +385,6 @@ IPA_AUDIO_STEMS = {
     "[s]": "ipa_s",
     "[z]": "ipa_z",
     "[ɻ]": "ipa_retroflex_approximant",
-    "[ʐ]": "ipa_retroflex_sibilant_voiced",
     "[ʔ]": "ipa_glottal_stop",
     "[j]": "ipa_j",
     "[w]": "ipa_w",
@@ -720,20 +718,51 @@ def write_audio_attribution(manifest_rows: dict[str, dict[str, str]]) -> None:
             writer.writerow(manifest_rows[filename])
 
 
+# Syllables that consist of the target sound alone (plus a tone), e.g. ng1
+# for [ŋ̍] or yi4 for [i]. Every other syllable demo also contains other sounds.
+WHOLE_SYLLABLE_AUDIO = {
+    f"{VARIETY_SLUG}_{stem}.mp3"
+    for stem in [
+        "ipa_syllabic_m",
+        "ipa_syllabic_n",
+        "ipa_syllabic_eng",
+        "ipa_a_central",
+        "ipa_gamma",
+        "ipa_i",
+        "ipa_u",
+        "ipa_y",
+        "ipa_er",
+        "ipa_ai",
+        "ipa_alpha_u",
+        "ipa_ei",
+        "ipa_ou",
+    ]
+}
+TONE_AUDIO = {f"{VARIETY_SLUG}_ipa_tone_{n}.mp3" for n in range(1, 6)}
+
+
+def audio_note(filename: str, row: dict[str, str]) -> str:
+    if row.get("source_project", "").startswith("Wikimedia"):
+        return "国际音标示范音（非普通话发音）"
+    if row.get("source_project") != "Pinyin syllable demo":
+        return ""
+    match = re.search(
+        r"(?:mp3-chinese-pinyin-sound|pinyin syllable) ([^.\s]+)\.mp3",
+        row.get("source_title", ""),
+    )
+    syllable = html.escape(match.group(1) if match else "普通话音节")
+    if filename in TONE_AUDIO:
+        return f"声调示范：{syllable}"
+    if filename in WHOLE_SYLLABLE_AUDIO:
+        return f"普通话音节：{syllable}（整个音节就是这个音）"
+    return f"示范音节：{syllable}（音节里还有其他音）"
+
+
 def audio_markup(filename: str, manifest_rows: dict[str, dict[str, str]] | None = None) -> str:
     markup = f"[sound:{filename}]"
-    row = (manifest_rows or {}).get(filename, {})
-    if row.get("source_project") == "Pinyin syllable demo":
-        match = re.search(
-            r"(?:mp3-chinese-pinyin-sound|pinyin syllable) ([^.\s]+)\.mp3",
-            row.get("source_title", ""),
-        )
-        syllable = match.group(1) if match else "普通话音节"
-        markup += (
-            '<div class="audio-note">'
-            f"示范音节：{html.escape(syllable)}（不是孤立 IPA 单音）"
-            "</div>"
-        )
+    note = audio_note(filename, (manifest_rows or {}).get(filename, {}))
+    if note:
+        markup += f'<div class="audio-note">{note}</div>'
     return markup
 
 

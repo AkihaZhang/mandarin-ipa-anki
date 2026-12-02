@@ -180,17 +180,17 @@ git push origin v0.2.0
 
 ## 音频
 
-当前卡组包含背面音频：
+卡片背面的音频是**例字的普通话读音**：`[f]` 的例字是“父”，音频就读 fu4；`[pʰ]` 的例字是“皮”，音频就读 pi2。
 
-- 优先使用可直接对应 IPA 符号的公开 IPA 音频。
-- 缺少合适 IPA 单音时，使用普通话音节示范音频作为辅助。
-- 所有媒体统一为 MP3，兼容 AnkiMobile/iPhone。
-- 正面模板不包含 `Audio` 字段。
-
-音频读的是卡片上的**这个音**，不是例字或例词：
-
-- IPA 音频（来自 Wikimedia Commons）是语音学家录的孤立音，不是普通话。
-- 普通话音节示范只读一个音节，卡背会标出是哪个音节，比如“示范音节：pa1”。它和例字可能不同：`[pʰ]` 的例字是“皮”，音频读的是 pa1。
+- 普通话音节来自 [mp3-chinese-pinyin-sound](https://github.com/davinfifield/mp3-chinese-pinyin-sound)（Unlicense），同一位母语者录音。每个文件都用 Praat 检查过声调走向。
+- 卡背会说明音频是哪种：
+  - “普通话音节：ng1（整个音节就是这个音）”：音节里只有这个音，比如 ng1、yi4、ai4。
+  - “示范音节：pi2（音节里还有其他音）”：比如 [pʰ] 后面还有元音 i。
+  - “声调示范：ma1”：声调卡。
+  - “国际音标示范音（非普通话发音）”：普通话里没有单独音节的 4 个音，`[z]`、`[ʔ]`、`[m̥]`、`[ŋ̊]`，用的是 Wikimedia Commons 上语音学家的录音。这类录音会先读“音节”，再读“a-音-a”，所以听起来开头有个“啊”。
+- `[m̩]`、`[n̩]`、`[ŋ̍]` 用的是 zispace/hanyu-pinyin-audio 的 m1、n1、ng1。
+- 两处例外：`[o̞]` 的例字“哦”没有单独录音，用 bo1；上游的 ao4.mp3 和 ao1.mp3 是同一个文件（读一声），所以 `[ɑu̯]` 的例字改成“凹”，用 ao1。
+- 所有媒体统一为 MP3，兼容 AnkiMobile/iPhone。正面模板不包含 `Audio` 字段。
 
 以下卡片目前**没有音频**，因为找不到能准确示范的录音，宁可不放也不放错的：
 
@@ -198,20 +198,23 @@ git push origin v0.2.0
 - `[ɉ]`（“事儿”里的音）。
 - 轻声：实际音高取决于前一个字，单独一个音节示范不了。
 
-`[ɚ]` 用的是“而”（er2）的音节示范；`[ɹ̩]`（zi/ci/si 里的元音）用的是 zi1。
 
 音频来源记录：
 
 - `media/audio_manifest.csv`
 - `output/audio_attribution.csv`
 
-重新抓取音频时，先准备 `_sources/` 中所需的上游页面或压缩包，再运行：
+重新抓取音频时，先准备 `_sources/` 中所需的上游页面或压缩包，再依次运行：
 
 ```bash
 .venv/bin/python scripts/fetch_ipa_audio.py --clear-media --overwrite --delay 25
 ```
 
-脚本对在线音频下载使用单线程和 25 秒间隔。
+```bash
+.venv/bin/python scripts/fetch_pinyin_syllable_audio.py --overwrite
+```
+
+第一个脚本只抓上面那 7 个没有普通话单音节的音（单线程，25 秒间隔），第二个抓其余的普通话音节。
 
 ## IPA 写法说明
 
