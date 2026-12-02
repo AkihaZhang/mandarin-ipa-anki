@@ -934,7 +934,8 @@ def build_timestamp() -> float:
     notes when the incoming ones are newer, so the timestamp must move forward
     whenever the content changes:
     - SOURCE_DATE_EPOCH, if set;
-    - otherwise the last commit time, when the build inputs are committed;
+    - otherwise the time of the last commit touching the build inputs, when
+      they are all committed;
     - otherwise (uncommitted changes, or no git) the current time.
     """
     env = os.environ.get("SOURCE_DATE_EPOCH")
@@ -946,8 +947,10 @@ def build_timestamp() -> float:
             cwd=PROJECT_DIR, capture_output=True, text=True, check=True,
         ).stdout.strip()
         if not dirty:
+            # Last commit that touched the inputs, so committing the built
+            # .apkg itself does not move the timestamp.
             committed = subprocess.run(
-                ["git", "log", "-1", "--format=%ct"],
+                ["git", "log", "-1", "--format=%ct", "--", *BUILD_INPUTS],
                 cwd=PROJECT_DIR, capture_output=True, text=True, check=True,
             ).stdout.strip()
             if committed:
